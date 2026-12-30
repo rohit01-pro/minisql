@@ -1,0 +1,12 @@
+{
+  "queries": 31500,
+  "nonempty": 22663,
+  "join_queries": 17653,
+  "aggregate_queries": 12214,
+  "used_index_scan": 2733,
+  "used_index_join": 1191,
+  "used_hash_join": 15996,
+  "dml": 4500,
+  "table_checks": 10510,
+  "failures": 0
+}

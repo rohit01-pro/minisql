@@ -1,0 +1,44 @@
+{
+  "small": {
+    "customers": 200,
+    "orders": 1000,
+    "items": 3000,
+    "optimized + indexes": {
+      "point lookup (ms)": 0.06,
+      "range scan 50 keys (ms)": 0.09,
+      "4-table join, selective filter (ms)": 0.78,
+      "2-table equi-join (ms)": 1.4
+    },
+    "join4_plan": "Project [name, col1, col2]  (est rows=30)\n  HashAggregate (groups=1, aggregates=2)  (est rows=30)\n    IndexNestedLoopJoin inner on [o.id = i.oid] probing items.oid  (est rows=300)\n      IndexNestedLoopJoin inner on [c.id = o.cid] probing orders.cid  (est rows=100)\n        IndexNestedLoopJoin inner on [r.id = c.rid] probing customers.rid  (est rows=20)\n          SeqScan regions AS r filter [(r.name = 'region3')]  (est rows=1)",
+    "optimized, no indexes": {
+      "point lookup (ms)": 0.41,
+      "range scan 50 keys (ms)": 0.56,
+      "4-table join, selective filter (ms)": 3.51,
+      "2-table equi-join (ms)": 1.36
+    },
+    "naive plan": {
+      "point lookup (ms)": 0.46,
+      "range scan 50 keys (ms)": 0.59,
+      "4-table join, selective filter (ms)": 1315.9,
+      "2-table equi-join (ms)": 70.24
+    }
+  },
+  "large": {
+    "customers": 2000,
+    "orders": 20000,
+    "items": 60000,
+    "optimized + indexes": {
+      "point lookup (ms)": 0.06,
+      "range scan 50 keys (ms)": 0.09,
+      "4-table join, selective filter (ms)": 8.73,
+      "2-table equi-join (ms)": 25.35
+    },
+    "join4_plan": "Project [name, col1, col2]  (est rows=600)\n  HashAggregate (groups=1, aggregates=2)  (est rows=600)\n    IndexNestedLoopJoin inner on [o.id = i.oid] probing items.oid  (est rows=6000)\n      IndexNestedLoopJoin inner on [c.id = o.cid] probing orders.cid  (est rows=2000)\n        IndexNestedLoopJoin inner on [r.id = c.rid] probing customers.rid  (est rows=200)\n          SeqScan regions AS r filter [(r.name = 'region3')]  (est rows=1)",
+    "optimized, no indexes": {
+      "point lookup (ms)": 7.94,
+      "range scan 50 keys (ms)": 10.35,
+      "4-table join, selective filter (ms)": 65.23,
+      "2-table equi-join (ms)": 25.64
+    }
+  }
+}
